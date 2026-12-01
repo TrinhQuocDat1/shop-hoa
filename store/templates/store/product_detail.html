@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt {{ product.name }} - Tiệm Hoa Nhà Làm</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-pink-50/40 text-gray-800">
+    <header class="bg-white shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="/" class="text-xl font-bold text-rose-600">🌸 Tiệm Hoa Nhà Làm</a>
+            <a href="/" class="text-sm text-gray-600 hover:text-rose-600">← Quay lại chọn mẫu khác</a>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Cột trái: Thông tin bó hoa -->
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 h-fit">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full h-80 object-cover rounded-lg mb-4">
+            {% endif %}
+            <span class="text-xs text-rose-500 font-semibold uppercase">{{ product.category.name }}</span>
+            <h1 class="text-2xl font-bold text-gray-900 mt-1">{{ product.name }}</h1>
+            <p class="text-2xl font-bold text-rose-600 mt-2">{{ product.price }} đ</p>
+            <p class="text-gray-600 text-sm mt-4 leading-relaxed">{{ product.description }}</p>
+        </div>
+
+        <!-- Cột phải: Form điền thông tin đặt giao hoa -->
+        <form method="POST" class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 space-y-4">
+            {% csrf_token %}
+            <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Thông Tin Đặt & Giao Hoa</h2>
+
+            <div>
+                <label class="block text-sm font-medium mb-1">Số lượng</label>
+                <input type="number" name="quantity" value="1" min="1" required class="w-full border rounded-lg px-3 py-2">
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-sm font-medium mb-1">Tên người đặt *</label>
+                    <input type="text" name="sender_name" required placeholder="VD: Nguyễn Văn A" class="w-full border rounded-lg px-3 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">SĐT người đặt *</label>
+                    <input type="text" name="sender_phone" required placeholder="09xx..." class="w-full border rounded-lg px-3 py-2 text-sm">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-sm font-medium mb-1">Tên người nhận hoa *</label>
+                    <input type="text" name="recipient_name" required placeholder="VD: Chị Lan" class="w-full border rounded-lg px-3 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">SĐT người nhận *</label>
+                    <input type="text" name="recipient_phone" required placeholder="09xx..." class="w-full border rounded-lg px-3 py-2 text-sm">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium mb-1">Địa chỉ giao hoa chi tiết *</label>
+                <textarea name="shipping_address" rows="2" required placeholder="Số nhà, tên đường, phường/xã..." class="w-full border rounded-lg px-3 py-2 text-sm"></textarea>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-sm font-medium mb-1">Ngày giao *</label>
+                    <input type="date" name="delivery_date" required class="w-full border rounded-lg px-3 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">Khung giờ giao *</label>
+                    <select name="delivery_time_slot" class="w-full border rounded-lg px-3 py-2 text-sm">
+                        <option value="morning">Sáng (8h00 - 11h00)</option>
+                        <option value="afternoon">Chiều (14h00 - 17h00)</option>
+                        <option value="evening">Tối (18h00 - 21h00)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium mb-1">Lời chúc ghi trên thiệp / banner</label>
+                <textarea name="card_message" rows="2" placeholder="VD: Chúc mừng sinh nhật em yêu..." class="w-full border rounded-lg px-3 py-2 text-sm"></textarea>
+            </div>
+
+            <button type="submit" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-semibold py-3 rounded-lg transition">
+                Xác Nhận Đặt Hoa
+            </button>
+        </form>
+    </main>
+</body>
+</html>
